@@ -1,0 +1,162 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panda Black Fury</title>
+  <link rel="stylesheet" href="css/gameplay.css" />
+  <link rel="shortcut icon" href="assets/player/46.webp" type="image/webp">
+</head>
+<body>
+
+<div id="gameWrapper">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="healthBar">
+      <div id="healthFill"></div>
+    </div>
+
+    <div id="info">
+      <span>COIN : <b id="coin">0</b></span>
+      <span>KILLS : <b id="kills">0</b></span>
+    </div>
+  </div>
+
+  <div id="intro">
+    <h1>PANDA BLACK FURY</h1>
+    <p id="start-hint">PRESS ENTER / TAP TO START</p>
+  </div>
+</div>
+
+    <div id="pauseBtn">||</div>
+
+    <div id="pauseMenu" class="hidden">
+    <div class="pause-box">
+        <h2>GAME PAUSED</h2>
+
+        <button onclick="resumeGame()">RESUME</button>
+        <button onclick="exitGame()">EXIT GAME</button>
+    </div>
+    </div>
+
+<!-- Virtual D-pad & Action Buttons (hanya muncul di HP) -->
+<div id="mobile-controls">
+
+  <!-- D-pad kiri -->
+  <div id="dpad">
+    <div class="dpad-btn" id="btn-up">▲</div>
+    <div class="dpad-btn" id="btn-left">◀</div>
+    <div class="dpad-btn" id="btn-right">▶</div>
+  </div>
+
+  <!-- Tombol aksi kanan -->
+  <div id="action-btns">
+    <div class="action-btn" id="btn-weapon">WPN<br>L</div>
+    <div class="action-btn" id="btn-shoot">FIRE<br>J</div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  // Deteksi touch device
+  const isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  if(!isTouch) return; // skip kalau bukan HP
+
+  const mc = document.getElementById('mobile-controls');
+  if(mc) mc.style.display = 'block';
+
+  // Map tombol → key yang disimulasikan
+  const btnMap = {
+    'btn-up':     'ArrowUp',
+    'btn-left':   'ArrowLeft',
+    'btn-right':  'ArrowRight',
+    'btn-shoot':  'j',
+    'btn-weapon': 'l'
+  };
+
+  // Simulasikan keydown/keyup ke window
+  function fakeKey(type, key){
+    const e = new KeyboardEvent(type, {
+      key: key,
+      bubbles: true,
+      cancelable: true
+    });
+    window.dispatchEvent(e);
+  }
+
+  // Daftarkan touch events untuk setiap tombol
+  Object.entries(btnMap).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if(!el) return;
+
+    // Touch start → keydown
+    el.addEventListener('touchstart', function(e){
+      e.preventDefault();
+      el.classList.add('pressed');
+      fakeKey('keydown', key);
+
+      // Shoot: sekali pencet saja (bukan hold)
+      if(id === 'btn-shoot' || id === 'btn-weapon'){
+        setTimeout(() => {
+          fakeKey('keyup', key);
+          el.classList.remove('pressed');
+        }, 80);
+      }
+    }, { passive: false });
+
+    // Touch end → keyup (untuk movement)
+    el.addEventListener('touchend', function(e){
+      e.preventDefault();
+      el.classList.remove('pressed');
+      if(id !== 'btn-shoot' && id !== 'btn-weapon'){
+        fakeKey('keyup', key);
+      }
+    }, { passive: false });
+
+    // Touch cancel
+    el.addEventListener('touchcancel', function(){
+      el.classList.remove('pressed');
+      fakeKey('keyup', key);
+    });
+  });
+
+  // Prevent zoom & scroll saat touch di area game
+  document.addEventListener('touchmove', function(e){
+    if(e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  // Orientasi: kasih hint kalau portrait di HP kecil
+  function checkOrientation(){
+    const hint = document.getElementById('orient-hint');
+    if(!hint) return;
+    if(window.innerHeight > window.innerWidth && window.innerWidth < 600){
+      hint.style.display = 'flex';
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+  window.addEventListener('resize', checkOrientation);
+  checkOrientation();
+
+})();
+</script>
+<div id="orient-hint" style="
+  display:none;
+  position:fixed;inset:0;z-index:99999;
+  background:rgba(0,0,0,0.92);
+  flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;font-family:Arial,sans-serif;text-align:center;gap:16px;
+">
+  <div style="font-size:48px;">📱➡️</div>
+  <div style="font-size:18px;font-weight:bold;color:#ff2a2a;">Putar HP ke Landscape</div>
+  <div style="font-size:13px;color:#888;">Game lebih nyaman dimainkan landscape bro</div>
+</div>
+
+<script src="js/gameplay.js"></script>
+</body>
+</html>

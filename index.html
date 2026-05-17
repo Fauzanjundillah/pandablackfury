@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panda Black Fury</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="shortcut icon" href="assets/player/46.webp" type="image/webp">
+</head>
+<body>  
+
+  <!-- MAIN MENU -->
+  <div id="screen-mainmenu" class="screen active">
+
+    <img id="bg-char" class="bg-layer" src="assets/panel/bg_mainMenu.webp" alt=""/>
+    <!-- <img id="bg-menu" class="bg-layer" src="assets/panel/mainMenu.webp" alt=""/> -->
+
+    <img id="el-judul" class="abs-el" src="assets/button/judul.webp" alt=""/>
+
+    <div id="el-nav" class="abs-el left-nav">
+      <button class="nav-btn" type="button" onclick="Game.startGame('campaign')">
+        <img src="assets/button/btn_startGame.webp" alt="Start"/>
+      </button>
+      <button class="nav-btn" type="button" onclick="Game.openPanel('panel-setting')">
+        <img src="assets/button/btn_setting.webp" alt="Setting"/>
+      </button>
+      <button class="nav-btn" type="button" onclick="Game.openPanel('panel-shop')">
+        <img src="assets/button/btn_shop.webp" alt="Shop"/>
+      </button>
+      <button class="nav-btn" type="button" onclick="Game.openPanel('panel-story')">
+        <img src="assets/button/btn_story.webp" alt="Story"/>
+      </button>
+      <button class="nav-btn" type="button" onclick="Game.openPanel('panel-exit')">
+        <img src="assets/button/btn_exit.webp" alt="Exit"/>
+      </button>
+    </div>
+
+    <div id="el-topicons" class="abs-el top-icons">
+      <button class="top-icon" type="button" onclick="Game.openPanel('panel-setting')">
+        <img src="assets/button/icon_setting.webp" alt=""/>
+        <span>SETTING</span>
+      </button>
+      <button class="top-icon" type="button" onclick="Game.openPanel('panel-shop')">
+        <img src="assets/button/icon+shop.webp" alt=""/>
+        <span>SHOP</span>
+      </button>
+      <button class="top-icon" type="button" onclick="Game.openPanel('panel-story')">
+        <img src="assets/button/icon_sory.webp" alt=""/>
+        <span>MISSIONS</span>
+      </button>
+      <button class="top-icon exit-ti" type="button" onclick="Game.openPanel('panel-exit')">
+        <span class="exit-sym">x</span>
+        <span>EXIT</span>
+      </button>
+    </div>
+
+    <div id="slot-story" class="abs-el panel-slot">
+      <img class="slot-bg" src="assets/button/panelStory.webp" alt=""/>
+      <div class="slot-content story-content">
+        <p>Di dunia yang kedamaiannya telah hancur, sebuah pasukan jahat bernama <span class="red">"Iron Claw"</span> menyerbu tanah air para panda, memperbudak rakyatnya dan merampas kebebasan mereka.</p>
+
+        <p>Dari kehancuran itu, satu prajurit bangkit. Lebih kuat. Lebih cepat. Lebih mematikan.</p>
+
+        <p>Misinya sangat jelas: <span class="red bold">BERTARUNG. BERTAHAN HIDUP. MELINDUNGI.</span></p>
+
+        <p>Revolusi dimulai sekarang.</p>
+      </div>
+    </div>
+
+    <div id="slot-mode" class="abs-el panel-slot">
+      <img class="slot-bg" src="assets/button/panelMode.webp" alt=""/>
+      <div class="slot-content mode-content">
+        <button class="mode-btn" onclick="Game.showScreen('screen-loading')">
+          <div class="mode-icon">🖥</div>
+          <div class="mode-name">PC MODE</div>
+          <div class="mode-desc">High quality graphics<br/>and smooth control.</div>
+        </button>
+        <button class="mode-btn" onclick="Game.showScreen('screen-loading')">
+          <div class="mode-icon">📱</div>
+          <div class="mode-name">HP MODE</div>
+          <div class="mode-desc">Optimized for mobile<br/>with custom controls.</div>
+        </button>
+      </div>
+    </div>
+
+    <div id="slot-news" class="abs-el panel-slot">
+      <img class="slot-bg" src="assets/button/panelNews.webp" alt=""/>
+      <div class="slot-content news-content">
+        <div class="shop-item" onclick="Game.openPanel('panel-shop')">
+          <div class="si-icon">🛡</div>
+          <div class="si-label">ARMOR</div>
+        </div>
+        <div class="shop-item" onclick="Game.openPanel('panel-shop')">
+          <div class="si-icon">🔫</div>
+          <div class="si-label">WEAPONS</div>
+        </div>
+        <div class="shop-item" onclick="Game.openPanel('panel-shop')">
+          <div class="si-icon">🐼</div>
+          <div class="si-label">SKINS</div>
+        </div>
+      </div>
+    </div>
+
+<div id="el-charinfo" class="abs-el char-info">
+  <div class="char-name">PANDA</div>
+
+  <div class="char-sub">
+    CODE NAME : <span class="red">BLACK FURY</span>
+  </div>
+
+  <p class="char-desc">
+    Seorang prajurit tanpa rasa takut. Harapan terakhir kebebasan. 
+    Ia bertarung bukan untuk dirinya sendiri, tetapi untuk setiap panda 
+    yang dirampas secara paksa. Tidak ada belas kasihan bagi musuh. 
+    Tidak ada kata mundur.
+  </p>
+</div>
+
+  </div>
+
+  <!-- OVERLAY: SETTING -->
+  <div id="panel-setting" class="overlay hidden">
+    <div class="panel-box">
+      <img class="panel-bg" src="assets/panel/bg_mainMenu.webp" alt=""/>
+      <div class="panel-body">
+        <div class="panel-title">SETTINGS</div>
+        <div class="srow"><span>Music Volume</span><input type="range" min="0" max="100" value="70" oninput="Game.setVol('music',this.value)"/></div>
+        <div class="srow"><span>SFX Volume</span><input type="range" min="0" max="100" value="80" oninput="Game.setVol('sfx',this.value)"/></div>
+        <div class="srow"><span>Fullscreen</span><button class="tog" id="btn-fs" onclick="Game.toggleFS()">OFF</button></div>
+        <div class="srow"><span>Language</span>
+          <select class="sel" onchange="Game.setLang(this.value)">
+            <option value="en">English</option>
+            <option value="id">Indonesia</option>
+          </select>
+        </div>
+        <button class="close-btn" onclick="Game.closePanel('panel-setting')">✕ CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: SHOP -->
+  <div id="panel-shop" class="overlay hidden">
+    <div class="panel-box">
+      <img class="panel-bg" src="assets/panel/bg_mainMenu.webp" alt=""/>
+      <div class="panel-body">
+        <div class="panel-title">SHOP</div>
+        <div class="tab-row">
+          <button class="tab active" onclick="Game.shopTab('armor',this)">ARMOR</button>
+          <button class="tab" onclick="Game.shopTab('weapons',this)">WEAPONS</button>
+          <button class="tab" onclick="Game.shopTab('skins',this)">SKINS</button>
+        </div>
+        <div class="shop-grid" id="shop-items">
+          <div class="shop-product locked"><div class="spi">🛡</div><div class="spn">Iron Armor</div><div class="spp">🪙 500</div></div>
+          <div class="shop-product locked"><div class="spi">🛡</div><div class="spn">Shadow Vest</div><div class="spp">🪙 1200</div></div>
+          <div class="shop-product locked"><div class="spi">🛡</div><div class="spn">Black Fury Armor</div><div class="spp">🪙 2500</div></div>
+        </div>
+        <div class="coin-row">🪙 <span id="coins">0</span></div>
+        <button class="close-btn" onclick="Game.closePanel('panel-shop')">✕ CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: STORY -->
+  <div id="panel-story" class="overlay hidden">
+    <div class="panel-box">
+      <img class="panel-bg" src="assets/panel/bg_mainMenu.webp" alt=""/>
+      <div class="panel-body">
+        <div class="panel-title">STORY / MISSIONS</div>
+        <div class="story-txt">
+          <p>An evil army known as the <span class="red">"Iron Claw"</span> invaded the panda homeland.</p>
+          <p><span class="red bold">PANDA — CODE NAME: BLACK FURY.</span> The last hope of freedom.</p>
+        </div>
+        <div class="mission-list">
+          <div class="mitem active"><span class="mn">01</span><span class="mname">Iron Claw Frontline</span><span class="ms ok">UNLOCKED</span></div>
+          <div class="mitem"><span class="mn">02</span><span class="mname">The Fallen City</span><span class="ms">LOCKED</span></div>
+          <div class="mitem"><span class="mn">03</span><span class="mname">Boss: Iron Commander</span><span class="ms">LOCKED</span></div>
+        </div>
+        <button class="close-btn" onclick="Game.closePanel('panel-story')">✕ CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY: EXIT -->
+  <div id="panel-exit" class="overlay hidden">
+    <div class="panel-box small">
+      <img class="panel-bg" src="assets/panel/bg_mainMenu.webp" alt=""/>
+      <div class="panel-body center">
+        <div class="panel-title">EXIT GAME?</div>
+        <p style="color:#888;margin-bottom:20px">Are you sure you want to quit?</p>
+        <div class="exit-row">
+          <button class="abtn red" onclick="window.close()">YES, EXIT</button>
+          <button class="abtn" onclick="Game.closePanel('panel-exit')">CANCEL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-wrap">
+      <img class="loading-logo-img" src="assets/button/judul.webp" alt=""/>
+      <div class="loading-sub">Loading Mission 01...</div>
+      <div class="bar-wrap"><div class="bar" id="loading-bar"></div></div>
+      <div class="loading-tip">Tip: Kontrol menggunakan WASD aba-aba menembak tekan L menembak tekan J</div>
+      <button class="abtn" style="margin-top:28px" onclick="Game.showScreen('screen-mainmenu')">← BACK TO MENU</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
